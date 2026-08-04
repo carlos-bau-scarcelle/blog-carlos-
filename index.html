@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Catolicismo Tradicional</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+            color: #2c2520;
+            background-color: #121212;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyXFagIkkVzdR3V_wAC14pndf-C17_4kqRENsay62Nyg&s=10');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        header {
+            text-align: center;
+            padding: 90px 20px 60px 20px;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3.5em;
+            letter-spacing: 4px;
+            color: #d4af37;
+            font-variant: small-caps;
+        }
+
+        header p {
+            font-style: italic;
+            font-size: 1.3em;
+            margin-top: 10px;
+            color: #f4f1ea;
+        }
+
+        .divisor-ouro {
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #d4af37, transparent);
+            margin: 20px auto;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto 50px auto;
+            padding: 0 20px;
+        }
+
+        article, .info-box {
+            background-color: rgba(255, 255, 255, 0.97);
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 6px;
+            box-sizing: border-box;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+
+        article::before, .info-box::before {
+            content: "";
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(92, 29, 36, 0.15);
+            pointer-events: none;
+        }
+
+        article h2, .info-box h2 {
+            color: #5c1d24;
+            font-size: 2em;
+            margin-top: 0;
+            border-bottom: 1px solid #e5dac3;
+            padding-bottom: 10px;
+        }
+
+        .data-post {
+            font-size: 0.85em;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        .moldura-foto {
+            background: #fdfbf7;
+            border: 1px solid #d4af37;
+            padding: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 25px 0;
+        }
+
+        .img-post {
+            width: 100%;
+            height: auto;
+            max-height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .legenda {
+            text-align: center;
+            font-style: italic;
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        @media (max-width: 600px) {
+            .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5dac3;
+        }
+
+        th {
+            background-color: #5c1d24;
+            color: white;
+            font-variant: small-caps;
+            letter-spacing: 1px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfbfa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #14100e;
+            color: #d4af37;
+            border-top: 3px solid #d4af37;
+            font-size: 0.95em;
+        }
+
+        /* ===== BOTÃO CURTIR ===== */
+        .like-area {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid #e5dac3;
+            text-align: center;
+        }
+
+        .like-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            background: transparent;
+            color: #5c1d24;
+            border: 2px solid #5c1d24;
+            border-radius: 4px;
+            font-family: 'Georgia', serif;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .like-btn:hover {
+            background: rgba(92, 29, 36, 0.08);
+            border-color: #7a2832;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(92, 29, 36, 0.2);
+        }
+
+        .like-btn:active {
+            transform: scale(0.95);
+        }
+
+        .like-btn.liked {
+            background: #5c1d24;
+            color: #d4af37;
+            border-color: #5c1d24;
+            font-weight: 700;
+            box-shadow: 0 0 18px rgba(92, 29, 36, 0.4);
+        }
+
+        .like-btn.liked:hover {
+            background: #7a2832;
+            border-color: #7a2832;
+        }
+
+        .like-btn .icon {
+            font-size: 1.4em;
+            line-height: 1;
+            transition: transform 0.3s;
+        }
+
+        .like-btn.liked .icon {
+            animation: pop 0.4s;
+        }
+
+        @keyframes pop {
+            0%   { transform: scale(1); }
+            35%  { transform: scale(1.6); }
+            65%  { transform: scale(0.85); }
+            100% { transform: scale(1); }
+        }
+
+        .like-btn .num {
+            background: rgba(92, 29, 36, 0.1);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9em;
+            min-width: 30px;
+            text-align: center;
+            transition: all 0.25s;
+        }
+
+        .like-btn.liked .num {
+            background: rgba(212, 175, 55, 0.2);
+            color: #d4af37;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #14100e;
+            color: #d4af37;
+            padding: 14px 30px;
+            border-radius: 4px;
+            border-left: 4px solid #5c1d24;
+            font-family: 'Georgia', serif;
+            font-size: 1em;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.7);
+        }
+
+        .toast.visivel {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ad Maiorem Dei Gloriam</h1>
+        <div class="divisor-ouro"></div>
+        <p>Crônicas da Tradição Católica e da Fé Imutável</p>
+    </header>
+
+    <div class="container">
+
+        <article>
+            <h2>O Esplendor da Liturgia Eterna</h2>
+            <span class="data-post">Festa de São Pedro e São Paulo</span>
+            
+            <p>A Liturgia Tradicional não pertence ao passado, mas à eternidade. Através do canto gregoriano e dos ritos preservados através dos séculos, o altar torna-se o ponto de encontro entre a terra e o céu.</p>
+            
+            <div class="moldura-foto">
+                <img class="img-post" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlh3L-IHDOx9NMa7muYX6vXegR5o6BE5g2X7W4Va17qg&s=10" alt="Altar iluminado">
+                <div class="legenda">O Santo Sacrifício da Missa voltado ao Altar (Ad Orientem).</div>
+            </div>
+
+            <p>No silêncio do Cânon Romano, os fiéis encontram o refúgio perfeito contra as distrações do mundo moderno, mergulhando no mistério insondável da Cruz.</p>
+
+            <div class="like-area">
+                <button class="like-btn" id="btn-liturgia">
+                    <span class="icon">♡</span>
+                    <span class="texto">Curtir</span>
+                    <span class="num">0</span>
+                </button>
+            </div>
+        </article>
+
+        <article>
+            <h2>A Teologia Esculpida em Pedra e Luz</h2>
+            <span class="data-post">Memória de São Tomás de Aquino</span>
+            
+            <p>A arquitetura tradicional e os vitrais das antigas igrejas não eram meros ornamentos. Eles funcionavam como o catecismo dos olhos, elevando a mente através da beleza visível em direção ao invisível.</p>
+            
+            <div class="galeria-grid">
+                <div class="moldura-foto" style="margin:0;">
+                    <img class="img-post" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpX6Rxi7m48NiQ2HYhBTCsCZez0olnXncFYq1DEOdKQg&s=10">
+                    <div class="legenda">A luz divina através dos vitrais.</div>
+                </div>
+                <div class="moldura-foto" style="margin:0;">
+                    <img class="img-post" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDd6p-GLkgfR2C2bWaFcMx5GVFU7gz5jtnj_xKgaf0dg&s=10" alt="Arquitetura de Teto">
+                    <div class="legenda">Arcos apontando para o Céu.</div>
+                </div>
+            </div>
+
+            <p>Cada estátua, cada entalhe em madeira e cada coluna de mármore narram a história da salvação e o triunfo dos santos.</p>
+
+            <div class="like-area">
+                <button class="like-btn" id="btn-teologia">
+                    <span class="icon">♡</span>
+                    <span class="texto">Curtir</span>
+                    <span class="num">0</span>
+                </button>
+            </div>
+        </article>
+
+        <div class="info-box">
+            <h2>Guia de Orações e Devoções Diárias</h2>
+            <p>Para manter a vida espiritual ordenada, os antigos manuais de piedade recomendam uma estrutura firme de orações ao longo do dia:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Momento</th>
+                        <th>Oração Recomendada</th>
+                        <th>Propósito</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ao Amanhecer</strong></td>
+                        <td>Oração do Ofício das Leituras ou Angelus</td>
+                        <td>Consagração do dia a Deus e à Virgem Maria</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Meio-Dia</strong></td>
+                        <td>O Angelus (ou Regina Caeli na Páscoa)</td>
+                        <td>Recordação do mistério da Encarnação</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ao Entardecer</strong></td>
+                        <td>O Santo Rosário Completo</td>
+                        <td>Meditação dos Mistérios de Cristo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Antes de Dormir</strong></td>
+                        <td>Exame de Consciência e Ato de Contrição</td>
+                        <td>Preparação da alma para o descanso protetor</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="like-area">
+                <button class="like-btn" id="btn-oracoes">
+                    <span class="icon">♡</span>
+                    <span class="texto">Curtir</span>
+                    <span class="num">0</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <footer>
+        <p>In Omnibus Glorificetur Deus &copy; 2026</p>
+        <p style="font-size: 0.8em; color: #777; margin-top: 5px;">Christus Vincit, Christus Regnat, Christus Imperat.</p>
+    </footer>
+
+    <script>
+        var toastEl = document.getElementById('toast');
+        var toastTempo = null;
+
+        function mostrarToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('visivel');
+            if (toastTempo) clearTimeout(toastTempo);
+            toastTempo = setTimeout(function() {
+                toastEl.classList.remove('visivel');
+            }, 2000);
+        }
+
+        var botoes = document.querySelectorAll('.like-btn');
+
+        for (var i = 0; i < botoes.length; i++) {
+            (function(botao) {
+                var curtiu = false;
+                var total = 0;
+
+                botao.addEventListener('click', function() {
+                    var icon = botao.querySelector('.icon');
+                    var texto = botao.querySelector('.texto');
+                    var num = botao.querySelector('.num');
+
+                    if (curtiu) {
+                        curtiu = false;
+                        total = total - 1;
+                        botao.classList.remove('liked');
+                        icon.textContent = '♡';
+                        texto.textContent = 'Curtir';
+                        mostrarToast('Like removido');
+                    } else {
+                        curtiu = true;
+                        total = total + 1;
+                        botao.classList.add('liked');
+                        icon.textContent = '♥';
+                        texto.textContent = 'Curtido';
+                        mostrarToast('Post curtido!');
+                    }
+
+                    num.textContent = total;
+                });
+            })(botoes[i]);
+        }
+    </script>
+
+</body>
+</html>
